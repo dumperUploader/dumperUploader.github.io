@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Background Check System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Roblox Background Check System</h1>
+            <p class="subtitle">Comprehensive security screening for Roblox users</p>
+        </header>
+
+        <main>
+            <section class="config-section">
+                <h2>Configuration</h2>
+                <div class="config-grid">
+                    <div class="config-item">
+                        <label for="blacklisted-groups">Blacklisted Group IDs (comma-separated):</label>
+                        <textarea id="blacklisted-groups" placeholder="Enter group IDs separated by commas" rows="3"></textarea>
+                    </div>
+                    <div class="config-item">
+                        <label for="min-account-age">Minimum Account Age (days):</label>
+                        <input type="number" id="min-account-age" placeholder="e.g., 30" min="0">
+                    </div>
+                </div>
+                <button id="scrape-groups-btn" class="primary-btn">Scrape Group Members</button>
+                <div id="scrape-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                    <span class="progress-text">Scraping groups...</span>
+                </div>
+            </section>
+
+            <section class="check-section">
+                <h2>User Background Check</h2>
+                <div class="input-group">
+                    <label for="user-id">Roblox User ID:</label>
+                    <input type="number" id="user-id" placeholder="Enter user ID">
+                    <button id="check-user-btn" class="primary-btn">Run Background Check</button>
+                </div>
+                <div id="check-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                    <span class="progress-text">Running background check...</span>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section" style="display: none;">
+                <h2>Background Check Results</h2>
+                <div id="results-content"></div>
+            </section>
+
+            <section class="database-section">
+                <h2>Group Members Database</h2>
+                <div id="database-info">
+                    <p>No groups scraped yet. Configure blacklisted groups above and click "Scrape Group Members".</p>
+                </div>
+            </section>
+        </main>
+
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="roblox-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
